@@ -1,6 +1,6 @@
 ---
 title: Phantom Mode
-description: Maximum-privacy JettChat — Secure-Legion stack with triple Tor onions, post-quantum crypto, hardware-backed keys, duress PIN with cryptographic wipe.
+description: Maximum-privacy JettChat — Secure-Legion stack with triple Tor onions, hardware-backed keys (post-quantum hybrid planned), duress PIN with cryptographic wipe.
 icon: ShieldOff
 ---
 
@@ -17,7 +17,7 @@ Implementation: [`Secure-Legion/android`](https://github.com/Secure-Legion/andro
 | **Identity provider** | X/Twitter OAuth | None — no third-party IdP contacted |
 | **Auth surface** | OAuth + Solana wallet | Jett Hub visual SSO + JTX gate |
 | **Transport** | HTTPS | **Triple Tor `.onion` hidden services** |
-| **Asymmetric crypto** | TLS / Ed25519 | Post-quantum hybrid |
+| **Asymmetric crypto** | TLS / Ed25519 | Classical today; post-quantum hybrid planned |
 | **Key storage** | Software-managed | **StrongBox** (Android) / Secure Enclave / TEE |
 | **Wake protocol** | Standard session resume | **Ping-Pong biometric wake** |
 | **Duress trigger** | None | **Duress PIN → cryptographic wipe** |
@@ -30,7 +30,7 @@ This means a single Phantom Mode identity can be reachable across multiple devic
 
 ## Post-quantum cryptography
 
-Session keys use a **hybrid post-quantum construction** combining classical and lattice-based key exchange. Algorithm details are documented in the [Secure-Legion/android](https://github.com/Secure-Legion/android) repository.
+A **post-quantum hybrid key exchange** (classical plus a standardized post-quantum KEM) is planned for Phantom Mode. Today, session encryption relies on classical key exchange (X25519). Status and details are tracked in the [Secure-Legion/android](https://github.com/Secure-Legion/android) repository.
 
 ## Hardware-backed keys
 
