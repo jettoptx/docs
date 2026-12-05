@@ -12,12 +12,12 @@ JettChat supports two modes. Both share the AGT gaze pipeline, JTX gating, and S
 |---|---|---|
 | **Auth surface** | X OAuth 2.0 PKCE + Gaze Triad | Jett Hub visual SSO + Gaze Triad + JTX gate |
 | **Transport** | HTTPS | Triple Tor `.onion` |
-| **Crypto** | TLS + Ed25519 JWT | Post-quantum hybrid, StrongBox/TEE keys |
+| **Crypto** | TLS + Ed25519 JWT | StrongBox/TEE keys (post-quantum hybrid planned) |
 | **Wake** | Standard session | Ping-Pong biometric + duress PIN with wipe |
 | **Best for** | Faster onboarding, public networks | Maximum privacy and metadata resistance |
 | **Implementation** | Private | [Secure-Legion/android](https://github.com/Secure-Legion/android) |
 
-**Phantom Mode flow:** `JettChat → OPTX Auth Hub (Gaze Triad + Jett Hub visual + JTX check) → Secure-Legion Core (Tor + PQC + StrongBox + Ping-Pong + duress wipe) → Solana (JTX token gate + attestation)`.
+**Phantom Mode flow:** `JettChat → OPTX Auth Hub (Gaze Triad + Jett Hub visual + JTX check) → Secure-Legion Core (Tor + StrongBox + Ping-Pong + duress wipe) → Solana (JTX token gate + attestation)`.
 
 ## Architecture Overview
 

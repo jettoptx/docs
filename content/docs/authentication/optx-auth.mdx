@@ -21,7 +21,7 @@ The standalone [jettoptx-jettauth](https://github.com/jettoptx/jettoptx-jettauth
 |---|---|---|
 | Login | Privy / X OAuth (integrators) | Jett Hub visual SSO + JTX gate |
 | Biometric | AGT Gaze Triad (COG/EMO/ENV) | AGT Gaze Triad + Ping-Pong wake |
-| Session | Ed25519 JWT (integrators) | PQC-wrapped session, hardware-bound |
+| Session | Ed25519 JWT (integrators) | Hardware-bound session (post-quantum hybrid planned) |
 | Wipe trigger | Standard logout | Duress PIN → cryptographic wipe |
 | SDK | [`@jettoptx/auth`](/docs/sdk/auth) | [Secure-Legion/android](https://github.com/Secure-Legion/android) |
 
@@ -43,6 +43,6 @@ See [SDK / Auth](/docs/sdk/auth) for install and quickstart.
 
 ## Phantom Mode specifics
 
-Phantom Mode adds a Tor-only path with post-quantum hybrid encryption and hardware-backed keys. The Jett Hub visual SSO replaces OAuth — no third-party identity provider is contacted.
+Phantom Mode adds a Tor-only path with hardware-backed keys (post-quantum hybrid encryption is planned). The Jett Hub visual SSO replaces OAuth — no third-party identity provider is contacted.
 
 Implementation: [Secure-Legion/android](https://github.com/Secure-Legion/android) (patent pending).
