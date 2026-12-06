@@ -4,7 +4,7 @@ description: Swap, NFT mint, and on-chain constants via jtx.astroknots.space.
 icon: TrendingUp
 ---
 
-The **[jettoptx-jtx-trade](https://github.com/jettoptx/jettoptx-jtx-trade)** app is the public Solana builder UI at [jtx.astroknots.space](https://jtx.astroknots.space).
+The trading app is the public Solana builder UI at [jtx.astroknots.space](https://jtx.astroknots.space).
 
 ## Features
 
@@ -13,7 +13,6 @@ The **[jettoptx-jtx-trade](https://github.com/jettoptx/jettoptx-jtx-trade)** app
 | `/` | $JTX swap via Jupiter aggregator |
 | `/mint` | Space Cowboys NFT mint (1,111 supply) |
 | `/collection` | Minted NFT gallery |
-| `/admin/deploy` | LP bootstrap (deploy wallet gated) |
 
 ## Canonical Addresses
 
@@ -26,27 +25,13 @@ The **[jettoptx-jtx-trade](https://github.com/jettoptx/jettoptx-jtx-trade)** app
 | Meteora DLMM pool | `54ecLhTa8HZg1bhcDNWiddd8p7UN7jq4HLWeLr1sRHMz` |
 | Treasury (Squads) | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` |
 
-Source of truth: `src/lib/programConstants.ts` in the jtx-trade repo.
+Verify every address on-chain before integrating.
 
 ## v1 → v2 Migration
 
-Legacy v1 JTX holders should follow the migration runbook in the repo:
-
-[jtx-v2-migration-runbook.md](https://github.com/jettoptx/jettoptx-jtx-trade/blob/main/docs/jtx-v2-migration-runbook.md)
+Legacy v1 JTX holders should follow the migration steps on [jtx.astroknots.space](https://jtx.astroknots.space).
 
 v2 is Token-2022, 9 decimals, mint authority retained for protocol governance.
-
-## Development
-
-```bash
-git clone https://github.com/jettoptx/jettoptx-jtx-trade.git
-cd jettoptx-jtx-trade
-npm install --legacy-peer-deps
-cp .env.example .env.local
-npm run dev
-```
-
-Stack: Vite + React 19, Anchor 0.30, Metaplex Core, Meteora DLMM.
 
 ## Related
 

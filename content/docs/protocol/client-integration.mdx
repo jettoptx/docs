@@ -4,7 +4,7 @@ description: Connect your app to the AARON router — session, verify, and on-ch
 icon: Plug
 ---
 
-Integrate gaze attestation using the official AARON router at `https://aaron.jettoptics.ai`. Source: [jettoptx-aaron-router](https://github.com/jettoptx/jettoptx-aaron-router).
+Integrate gaze attestation using the official AARON router at `https://aaron.jettoptics.ai`.
 
 ## Quick Start — TypeScript
 
@@ -36,15 +36,10 @@ console.log(result.verified); // true → ready for on-chain attestation
 
 ## Official SDKs
 
-The router ships client libraries in the repo:
-
-| Language | Path |
-|----------|------|
-| TypeScript | `sdk/typescript/aaron-client.ts` |
-| Python | `sdk/python/aaron_client.py` |
+AARON client libraries are not public yet. The example below shows the planned client shape:
 
 ```typescript
-import { AaronClient } from "./sdk/typescript/aaron-client";
+// Planned client shape (not yet published)
 
 const client = new AaronClient({ baseUrl: "https://aaron.jettoptics.ai" });
 const session = await client.createSession({ userId: "demo" });

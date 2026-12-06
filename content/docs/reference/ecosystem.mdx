@@ -1,10 +1,10 @@
 ---
 title: Ecosystem Repos
-description: All 16 jettoptx repos mapped to documentation sections — public developer surface vs internal.
+description: Public jettoptx repos mapped to documentation sections.
 icon: Boxes
 ---
 
-The OPTX platform spans **16 repositories** in the `jettoptx` org plus **Secure-Legion** for Phantom Mode. This page maps each repo to its docs section and access level.
+This page lists only the **public** repositories that back these docs. Other Jett Optics code is private and is not linked here.
 
 ---
 
@@ -12,38 +12,18 @@ The OPTX platform spans **16 repositories** in the `jettoptx` org plus **Secure-
 
 | Repo | Docs Section | Description |
 |------|--------------|-------------|
-| [jettoptx-docs](https://github.com/jettoptx/jettoptx-docs) | This site | Next.js 16 + Fumadocs + MDX at [docs.jettoptics.si](https://docs.jettoptics.si/docs) |
-| [jettoptx-sdk](https://github.com/jettoptx/jettoptx-sdk) | [SDK Reference](/docs/sdk) | **Canonical** — `@jettoptx/auth`, `@jettoptx/chat`, augment registry |
-| [jettoptx-aaron-router](https://github.com/jettoptx/jettoptx-aaron-router) | [AARON Protocol](/docs/protocol) | FastAPI gaze attestation router + Python/TS SDKs |
-| [jettoptx-aaron-public](https://github.com/jettoptx/jettoptx-aaron-public) | [Edge Gateway](/docs/infrastructure/edge-gateway) | Cloudflare edge — AARON routes + HEDGEHOG MCP |
-| [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) | [On-Chain Bridge](/docs/on-chain-bridge) | Anchor PoA DePIN + TS SDK |
-| [jettoptx-jettchat-app](https://github.com/jettoptx/jettoptx-jettchat-app) | [JettChat](/docs/jettchat) | DOJO product at dojo.jettoptics.si (integration patterns only) |
-| [jettoptx-mojo](https://github.com/jettoptx/jettoptx-mojo) | [MOJO](/docs/dojo/mojo) | iOS first-gaze AGT attestation + handshake spec |
-| [jettoptx-saas](https://github.com/jettoptx/jettoptx-saas) | [Platform Access](/docs/getting-started/access) | astroknots.space waitlist + JTX gate |
-| [jettoptx-jtx-trade](https://github.com/jettoptx/jettoptx-jtx-trade) | [Trading & Mint](/docs/token/trading) | jtx.astroknots.space swap + NFT mint |
-| [jettoptx-jettauth](https://github.com/jettoptx/jettoptx-jettauth) | [SDK / Auth](/docs/sdk/auth) | **Archived** → use jettoptx-sdk |
+| [jettoptx/docs](https://github.com/jettoptx/docs) | This site | Next.js + Fumadocs + MDX at [docs.jettoptics.si](https://docs.jettoptics.si/docs) |
+| [jettoptx/poa](https://github.com/jettoptx/poa) | [On-Chain Bridge](/docs/on-chain-bridge) | Proof-of-Attention Anchor programs + TypeScript client |
+| [jettoptx/augment-bot](https://github.com/jettoptx/augment-bot) | [Doors](/docs/getting-started/doors) | Augment storefront bot template |
 
 ---
 
-## Secure-Legion (Phantom Mode)
+## Third-party (Phantom Mode)
 
 | Repo | Docs Section | Description |
 |------|--------------|-------------|
-| [Secure-Legion/android](https://github.com/Secure-Legion/android) | [Phantom Mode](/docs/jettchat/phantom-mode) | Tor + post-quantum messenger (patent pending) |
-| [Secure-Legion/tor-hsservice-patched](https://github.com/Secure-Legion/tor-hsservice-patched) | [Phantom Mode](/docs/jettchat/phantom-mode) | Triple `.onion` topology |
-
----
-
-## Internal / Omit from Primary Docs
-
-| Repo | Treatment |
-|------|-----------|
-| **Proprietary crypto module** | Omit entirely — never documented publicly |
-| **jettoptx-context** | Private agent brain — omit entirely |
-| **jettoptx-core** | JOE runtime on Jetson — high-level concepts in [JOE](/docs/astrojoe) only |
-| **jettoptx-aeon** | Internal ops fork of Aeon — omit from public docs |
-| **joe-agent-api** | [agent API](/docs/astrojoe/api) · [agent Features](/docs/astrojoe/agent-features) | Public FastAPI bridge — JettChat SSE, tasks, Tempo (targets agent v0.17) |
-| **jettoptx-nousvis** | Optional observability plugin — mention only if using NousViz |
+| [Secure-Legion/android](https://github.com/Secure-Legion/android) | [JettChat](/docs/jettchat) | Tor messenger (third-party project) |
+| [Secure-Legion/tor-hsservice-patched](https://github.com/Secure-Legion/tor-hsservice-patched) | [JettChat](/docs/jettchat) | Triple `.onion` topology |
 
 ---
 
@@ -51,14 +31,12 @@ The OPTX platform spans **16 repositories** in the `jettoptx` org plus **Secure-
 
 | Task | Start Here |
 |------|------------|
-| Get platform access | [jettoptx-saas](/docs/getting-started/access) → buy JTX → dojo.jettoptics.si |
-| Install SDKs | [jettoptx-sdk](/docs/sdk) |
-| Gaze attestation | [jettoptx-aaron-router](/docs/protocol/client-integration) |
-| On-chain programs | [jettoptx-poa-depin](/docs/on-chain-bridge) |
-| Mobile handshake | [jettoptx-mojo](/docs/dojo/mojo) |
-| MCP / edge API | [jettoptx-aaron-public](/docs/infrastructure/edge-gateway) |
-| agent bridge | [joe-agent-api](/docs/astrojoe/api) + upstream [agent runtime](https://github.com/NousResearch/agent-runtime) |
-| Augment topology | `@jettoptx/jett-augment-registry` in SDK |
+| Get platform access | [Quickstart](/docs/getting-started/access) → [dojo.jettoptics.si](https://dojo.jettoptics.si) |
+| Install SDKs | [SDK](/docs/sdk) |
+| Gaze attestation | [Client Integration](/docs/protocol/client-integration) |
+| On-chain programs | [jettoptx/poa](https://github.com/jettoptx/poa) |
+| MCP / edge API | [Edge Gateway](/docs/infrastructure/edge-gateway) |
+| Augment topology | [Augment Registry](/docs/sdk/augment-registry) |
 
 ---
 

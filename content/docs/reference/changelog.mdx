@@ -42,10 +42,10 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-07-26 — v2.2.2: PoA trust audit package + CSTB product stub
 
 ### Changed
-- **PoA DePIN contracts** — docs now point at the audit-ready [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) package: Anchor crate/module **`jtx_optx_devnet_poa_trustjoe`** (renamed from `jtx_cstb_trust`); program IDs unchanged (`85sqs…` mainnet / `79nQ…` devnet)
+- **PoA DePIN contracts** — docs now point at the audit-ready [jettoptx/poa](https://github.com/jettoptx/poa) package: Anchor crate/module **`jtx_optx_devnet_poa_trustjoe`** (renamed from `jtx_cstb_trust`); program IDs unchanged (`85sqs…` mainnet / `79nQ…` devnet)
 - **CompuStable / $CSTB** — removed from product diagrams and framing; on-chain `cstb_mint` documented only as an unused legacy layout slot
-- **Audit brief** linked from DePIN + on-chain address pages → [docs/AUDIT.md](https://github.com/jettoptx/jettoptx-poa-depin/blob/main/docs/AUDIT.md)
-- **Assure freeze tag** on `jettoptx-poa-depin`: [`audit-assure-2026-07-27`](https://github.com/jettoptx/jettoptx-poa-depin/releases/tag/audit-assure-2026-07-27) (`71eb004…`)
+- **Audit brief** linked from DePIN + on-chain address pages → [docs/AUDIT.md](https://github.com/jettoptx/poa/blob/main/docs/AUDIT.md)
+- **Assure freeze tag** on `jettoptx-poa-depin`: [`audit-assure-2026-07-27`](https://github.com/jettoptx/poa/releases/tag/audit-assure-2026-07-27) (`71eb004…`)
 - Diagram sources (`depin-staking`, `aaron-protocol-stack`) relabeled **PoA Trust** (was CSTB)
 
 ### Process
@@ -60,7 +60,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ### Fixed (canonical truth from the 15 jettoptx repos)
 - **$JTX** — docs assert **v2** `JTXGnx83…Zjoe` (Token-2022, 9 dec); v1 `9XpJiKEY…` labeled legacy/revoked only
-- **DePIN** — CompuStable / CSTB Trust product framing removed; pages now describe **Proof-of-Attention** via [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) (Anchor crate name `jtx_cstb_trust` kept as historical on-chain ID only)
+- **DePIN** — CompuStable / CSTB Trust product framing removed; pages now describe **Proof-of-Attention** via [jettoptx/poa](https://github.com/jettoptx/poa) (Anchor crate name `jtx_cstb_trust` kept as historical on-chain ID only)
 - **Xahau / XRPL / Wormhole / LayerZero** — removed from “how it works” as live paths; Solana-native settlement only
 - **Ghost OPTX mint** `4r9WoPsR…` purged from wallet examples → `DSyauRAZ…`
 - MOA registry, bridge pages, API reference, and agent-identity pages aligned to Solana-first / PoA naming
@@ -243,10 +243,10 @@ The dual-mode framing landed in coordinated PRs across public repos. All update 
 
 | Repo | PR | Change |
 |------|----|--------|
-| [`joe-docs`](https://github.com/jettoptx/joe-docs) | [#dual-mode-jettchat](https://github.com/jettoptx/joe-docs/tree/docs/dual-mode-jettchat) | This overhaul (29 files, +518/−272) |
+| [`joe-docs`](https://github.com/jettoptx/docs) | [#dual-mode-jettchat](https://github.com/jettoptx/docs) | This overhaul (29 files, +518/−272) |
 | [`joe-jettauth-optx`](https://github.com/jettoptx/joe-jettauth-optx) | [PR #1](https://github.com/jettoptx/joe-jettauth-optx/pull/1) | README dual-mode intro + repo description rewrite |
 | [`joe-aaron-router`](https://github.com/jettoptx/joe-aaron-router) | [PR #1](https://github.com/jettoptx/joe-aaron-router/pull/1) | README sentence: AARON serves both modes |
-| [`joe-jtx-cstb-depin`](https://github.com/jettoptx/joe-jtx-cstb-depin) | [PR #3](https://github.com/jettoptx/joe-jtx-cstb-depin/pull/3) | Subscription tier table rebuilt against canonical staking model; docs link → jettoptx.dev/docs |
+| [`joe-jtx-cstb-depin`](https://github.com/jettoptx/poa) | [PR #3](https://github.com/jettoptx/poa/pull/3) | Subscription tier table rebuilt against canonical staking model; docs link → jettoptx.dev/docs |
 
 Additional private-repo PRs were shipped in the same batch but are not listed here.
 
