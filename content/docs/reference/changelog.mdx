@@ -31,7 +31,7 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-08-12 — v2.2.3: Public docs wallet / identity scrub
 
 ### Security
-- **Removed founder / ops / personal wallets** from public MDX — Founder, NEW_JOE, Jetson Edge JOE, retired EFvg JOE, ETH/Base personal wallet, and Owner Authority bindings
+- **Removed founder / ops / personal wallets** from public MDX (founder, ops, edge-node and personal wallet bindings)
 - **Tier docs** — founder auto-tier pubkeys replaced with `<configured-allowlist>` guidance (no embedded addresses)
 - **Kept integrator material** — Solana program IDs, canonical token mints, Squads multisig upgrade authority / treasury
 - **Deleted** root `GROK_BUILD_HANDOFF_PROMPT.md` (INTERNAL ONLY) from the public tree
@@ -153,7 +153,7 @@ description: Version history and release notes for the OPTX ecosystem.
 - **MOA graph** — removed ghost matrix edges; fixed bridge-flow node description
 
 ### Security
-- **Crypto IP scrub** — removed astro_knot, JOULE templates, gaze-derived encryption keys, TKDF/ML-KEM algorithm details from public protocol and messaging docs
+- **Crypto IP scrub** — removed proprietary crypto naming and algorithm details from public protocol and messaging docs
 - AARON docs now describe opaque proof hashes only; no proprietary encoding exposed
 
 ### Process
@@ -234,7 +234,6 @@ description: Version history and release notes for the OPTX ecosystem.
 ### Cross-org references
 - **xChat Native** — auth SDK `@jettoptx/auth`.
 - **Phantom Mode** → [`Secure-Legion/android`](https://github.com/Secure-Legion/android) (Tor + post-quantum messenger, patent pending) and [`Secure-Legion/tor-hsservice-patched`](https://github.com/Secure-Legion/tor-hsservice-patched) (triple `.onion` topology).
-- **TKDF ↔ Secure-Legion** — same hybrid PQC construction, different brand layers (SDK vs. org).
 
 ### Companion PRs
 
