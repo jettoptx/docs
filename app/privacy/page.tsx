@@ -95,7 +95,6 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Vercel:</strong> Hosting and CDN for the documentation site.</li>
             <li><strong>Solana:</strong> On-chain attestation and token operations.</li>
-            <li><strong>Clerk:</strong> Subscription management (email, billing only).</li>
           </ul>
           <p className="mt-2">
             We do not sell, rent, or share personal data with third parties for marketing purposes.
