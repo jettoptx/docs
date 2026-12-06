@@ -4,7 +4,7 @@ description: Cloudflare edge gateway — AARON routes and HEDGEHOG MCP at mcp.je
 icon: Cloud
 ---
 
-The **[jettoptx-aaron-public](https://github.com/jettoptx/jettoptx-aaron-public)** repo (also known as `jettoptx-aaron-hedgehog`) deploys a gated **Cloudflare Worker** that fronts AARON attestation routes and the HEDGEHOG MCP gateway.
+A gated **Cloudflare Worker** fronts AARON attestation routes and the HEDGEHOG MCP gateway.
 
 ## Hosts
 
@@ -13,12 +13,9 @@ The **[jettoptx-aaron-public](https://github.com/jettoptx/jettoptx-aaron-public)
 | `aaron.jettoptics.ai` | AARON REST — session, verify, gaze, handshake |
 | `mcp.jettoptics.ai` | HEDGEHOG MCP — JOE Agentic OS tools |
 
-## Auth (Phase 0 → 1)
+## Access
 
-| Phase | Behavior |
-|-------|----------|
-| **0 (now)** | Bearer token or `X-JOE-Token` header present → allow |
-| **1** | Validate token against SpacetimeDB + DOJO tier via Privy dashboard |
+Requests must carry a valid JOE API token. Token validation details are not published.
 
 Developers obtain **JOE API tokens** through a DOJO subscription at [dojo.jettoptics.si](https://dojo.jettoptics.si).
 
@@ -33,7 +30,7 @@ Developers obtain **JOE API tokens** through a DOJO subscription at [dojo.jettop
 
 See [AARON Protocol](/docs/protocol) for the full API.
 
-## MCP Tools (Phase 0)
+## Public MCP Tools
 
 | Tool | Description |
 |------|-------------|
@@ -42,27 +39,8 @@ See [AARON Protocol](/docs/protocol) for the full API.
 
 Canonical augment data: `@jettoptx/jett-augment-registry` — see [Augment Registry](/docs/sdk/augment-registry).
 
-## Local Development
-
-```bash
-git clone https://github.com/jettoptx/jettoptx-aaron-public.git
-cd jettoptx-aaron-public
-npm install
-npx wrangler login
-npm run dev
-# MCP health: GET http://localhost:8787/health
-```
-
-## Deploy
-
-```bash
-npm run deploy
-```
-
-Secrets for Phase 1: `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`, `XAI_API_KEY` via `wrangler secret put`.
-
 ## Related
 
-- [HEDGEHOG Gateway](/docs/astrojoe/hedgehog) — conceptual architecture on Jetson edge
+- [MCP (hedgehog)](/docs/astrojoe/hedgehog) — the agent porch
 - [Edge MCP](/docs/infrastructure/edge) — HEDGEHOG on validator nodes
 - [Client Integration](/docs/protocol/client-integration) — AARON SDK quickstart

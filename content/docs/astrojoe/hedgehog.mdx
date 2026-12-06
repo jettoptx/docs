@@ -8,87 +8,19 @@ description: Agent porch — MCP gateway. 401 in the browser is expected. Never 
 
 A **401 in the browser is expected**. Never treat MCP as a marketing door. Humans use MOJO / DOJO surfaces; builders use the SDK.
 
-## Two Modes of Operation
+## What the porch does
 
-HEDGEHOG operates in two distinct modes:
+- Gives authenticated agents a single MCP entry point to OPTX tools.
+- Keeps provider credentials server-side, so clients never handle model or API keys.
+- Applies Proof-of-Attention guardrails before an agent action is allowed through.
 
-### 1. MCP Server (stdio) — For Claude Code / Cursor
+Access is gated. Hosts, ports, internal routes, and credential handling are not published on the public docs site.
 
-When launched as an MCP server, HEDGEHOG communicates via stdio using the Model Context Protocol. This is how developers interact with HEDGEHOG from their IDE.
-
-- **Protocol**: stdio (not HTTP)
-- **12 tools** exposed via MCP
-- **Configuration**: `~/.claude/mcp.json` or `~/.cursor/mcp.json`
-
-### 2. HTTP Service (port 8811) — REST API for Agents
-
-When running as a service, HEDGEHOG exposes an **OpenAI-compatible REST API**. This is how agents and AgenC connect for LLM inference.
-
-- **Protocol**: HTTP REST (OpenAI-compatible)
-- **No `/mcp` endpoint** — this is a pure REST API, not an MCP-over-HTTP server
-- **HEDGEHOG serves as both the LLM gateway AND the tool calling proxy** — `web_search` and `x_search` are handled via the `/v1/responses` endpoint
-
-## HTTP Endpoints
-
-### OpenAI-Compatible Chat Completions
-```
-POST /v1/chat/completions
-```
-SSE streaming support. Used as `OPENAI_BASE_URL` for LLM inference.
-
-### Multi-Agent Responses (Tool Calling Proxy)
-```
-POST /v1/responses
-```
-Proxies to xAI's `/v1/responses` with Grok multi-agent mode. Built-in tools:
-- `web_search` — Search the web
-- `x_search` — Search X/Twitter
-
-This is how AstroJOE's `hedgehog-websearch` skill accesses web and X search — by calling the HEDGEHOG REST API, not via MCP.
-
-### Memory Endpoints
-```
-POST /memory/store    — Store a key-value memory
-GET  /memory/recall   — Recall by key
-GET  /memory/recent   — Get recent memories
-```
-
-### Models
-```
-GET /v1/models        — List available models
-```
-
-## MCP Tools (12 total)
+## Public MCP tools
 
 | Tool | Description |
 |------|-------------|
-| `hedgehog_grok_query` | Query Grok with project context |
-| `hedgehog_get_context` | Retrieve jOSH-spatial work context |
-| `hedgehog_store_gaze_data` | Store COG/ENV/EMO gaze tensors |
-| `hedgehog_retrieve_gaze_data` | Retrieve gaze tracking history |
-| `hedgehog_analyze_gaze_pattern` | AI-powered gaze pattern analysis |
-| `hedgehog_chat_completion` | Multi-model AI chat |
-| `hedgehog_xai_api_history` | xAI API call audit trail |
-| `hedgehog_xai_api_stats` | xAI API usage statistics |
-| `hedgehog_gateway` | xAI API Gateway with embedded key |
-| `hedgehog_memory_store` | Store memory in SpacetimeDB |
-| `hedgehog_memory_recall` | Recall memory by key |
-| `hedgehog_memory_search` | Search memories |
+| `hedgehog_health` | Gateway health check |
+| `jett_augment_status` | JETT Augments 00–09 status |
 
-## Model Routing
-
-| Priority | Model | Use Case |
-|----------|-------|----------|
-| **Primary** | Grok (multi-agent) | Web search, X search, research, spatial reasoning |
-| **Fallback** | Grok (reasoning) | Complex reasoning without multi-agent tools |
-| **Chat** | Grok (fast) | Standard chat completions (AgenC) |
-
-## Multi-Agent Fallback
-
-If the `/v1/responses` endpoint fails, HEDGEHOG automatically falls back to `/v1/chat/completions` with the reasoning model.
-
-## Integration Notes
-
-- Agents connect to HEDGEHOG via `OPENAI_BASE_URL` pointed at port 8811. Custom skills (`hedgehog-websearch`, `hedgehog-memory`) handle tool access through REST calls.
-- **Claude Code / Cursor** connects via MCP stdio — no HTTP involved.
-- There is no `/mcp` endpoint on the HTTP service; LLM routing continues via `OPENAI_BASE_URL`.
+See [Edge Gateway & MCP](/docs/infrastructure/edge-gateway) for how agents connect.
