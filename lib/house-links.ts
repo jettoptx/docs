@@ -19,8 +19,6 @@ export const HOUSE = {
   TERMS: "https://jettoptics.si/terms",
   PRIVACY: "https://jettoptics.si/privacy",
   SECURITY: "https://jettoptics.si/security",
-  GROUP_INVITE:
-    "https://x.com/i/chat/group_join/g2105035852711616791/OMQphx900G",
 } as const
 
 /** Header site-map doors. Same four links as agency. */

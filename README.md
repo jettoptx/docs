@@ -42,10 +42,8 @@ See [/docs/rules](https://docs.jettoptics.si/docs/rules) for the full agent/huma
 
 | Repo | Docs Section |
 |------|--------------|
-| [jettoptx-sdk](https://github.com/jettoptx/jettoptx-sdk) | `/docs/sdk` |
-| [jettoptx-aaron-router](https://github.com/jettoptx/jettoptx-aaron-router) | `/docs/protocol` |
-| [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) | `/docs/on-chain-bridge` |
-| [jettoptx-aaron-public](https://github.com/jettoptx/jettoptx-aaron-public) | `/docs/infrastructure/edge-gateway` |
+| [jettoptx/poa](https://github.com/jettoptx/poa) | `/docs/on-chain-bridge` |
+| [jettoptx/docs](https://github.com/jettoptx/docs) | This site |
 
 Full map: [Ecosystem Repos](https://docs.jettoptics.si/docs/reference/ecosystem)
 

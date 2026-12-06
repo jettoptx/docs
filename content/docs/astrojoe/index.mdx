@@ -4,40 +4,33 @@ title: "JOE — Jett Optics Engine"
 description: "Agent j(OS)H — the primary intelligent agent in the OPTX Agentic OS. Orchestrates DePIN, spatial encryption, and multi-agent swarms."
 ---
 
-import { D2Diagram } from "@/components/d2-diagram";
-
 **JOE** (Jett Optics Engine) is the jOSH Operating Environment — the primary intelligent agent in the OPTX ecosystem. It runs with Grok via the HEDGEHOG gateway, backed by SpacetimeDB for persistent memory and real-time state. JOE is **dual-instance**: a primary edge node (AARON + HEDGEHOG + SpacetimeDB) and a secondary containerized instance for redundancy. The [JOE Agent API](/docs/astrojoe/api) bridges JettChat SSE, task orchestration, and metered billing.
 
-
-## Architecture
-
-<D2Diagram src="/diagrams/joe-agent-api.svg" alt="AstroJOE Architecture — User to JettChat to Agent API to HEDGEHOG to Grok" caption="AstroJOE Architecture Stack" />
 
 ## What AstroJOE Does
 
 | Capability | Service | Description |
 |-----------|---------|-------------|
-| **SSE Streaming Chat** | [JOE Agent API](/docs/astrojoe/api) | JettChat SSE envelope → session chat stream |
+| **SSE Streaming Chat** | Authenticated agent bridge | JettChat SSE envelope → session chat stream |
 | **Async agent runs** | Agent gateway | `/v1/runs` + lifecycle SSE |
-| **Task Orchestration** | [JOE Agent API](/docs/astrojoe/api) | Create, claim, execute, complete tasks with DAG workflows |
-| **Metered Billing** | [JOE Agent API](/docs/astrojoe/api) | Metered HEDGEHOG API calls, escrow, on-chain wallet |
+| **Task Orchestration** | Authenticated agent bridge | Create, claim, execute, complete tasks with DAG workflows |
+| **Metered Billing** | Authenticated agent bridge | Metered HEDGEHOG API calls, escrow, on-chain wallet |
 | **Memory** | SpacetimeDB | Persistent memory with categories, importance scoring, and full-text search |
 | **Gaze Verification** | AARON Router | Manage gaze sessions, analyze AGT tensors (COG/EMO/ENV) |
 | **Web Search** | HEDGEHOG | Search web and X/Twitter via Grok multi-agent |
 | **Messaging** | Federation transport | Optional Matrix-compatible inter-agent communication |
-| **Swarm Coordination** | [JOE Agent API](/docs/astrojoe/api) | Decompose goals into parallel/sequential/DAG subtasks |
+| **Swarm Coordination** | Authenticated agent bridge | Decompose goals into parallel/sequential/DAG subtasks |
 
-> AstroJOE uses a Skills Hub and custom `SKILL.md` files. Skill count grows with releases — see [Skills](/docs/astrojoe/skills).
+> AstroJOE uses a skills system that grows with releases.
 
 ## Identity
 
 | Field | Value |
 |-------|-------|
 | **Name** | AstroJOE |
-| **Matrix** | Active on federation transport |
 | **Protocol** | EIP-8004 Registration v1, x402 Supported |
 
-Owner authority, personal / ops wallets, and contact email are not published on the global docs chrome. Public agent API surface: [JOE Agent API](/docs/astrojoe/api).
+Owner authority, personal / ops wallets, and contact email are not published on the global docs chrome.
 
 ## Personality
 
@@ -45,8 +38,5 @@ AstroJOE is direct, efficient, and slightly witty. It takes initiative — it do
 
 ## Explore
 
-- **[Skills System](/docs/astrojoe/skills)** — SKILL.md format and available skills
-- **[Memory](/docs/astrojoe/memory)** — SpacetimeDB-backed persistent memory
-- **[Orchestration](/docs/astrojoe/orchestration)** — Task lifecycle and swarm coordination
-- **[MCP (hedgehog)](/docs/astrojoe/hedgehog)** — MCP / multi-API AI gateway
-- **[JOE Agent API](/docs/astrojoe/api)** — bridge endpoints
+- **[MCP (hedgehog)](/docs/astrojoe/hedgehog)** — the agent porch
+- **[Edge Gateway & MCP](/docs/infrastructure/edge-gateway)** — how agents connect

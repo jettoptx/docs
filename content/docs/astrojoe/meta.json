@@ -1,9 +1,8 @@
 {
-  "title": "JOE \u2014 Jett Optics Engine",
+  "title": "JOE — Jett Optics Engine",
   "icon": "BrainCircuit",
   "pages": [
     "index",
-    "hedgehog",
-    "api"
+    "hedgehog"
   ]
 }

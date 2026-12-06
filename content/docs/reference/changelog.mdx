@@ -31,7 +31,7 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-08-12 — v2.2.3: Public docs wallet / identity scrub
 
 ### Security
-- **Removed founder / ops / personal wallets** from public MDX — Founder, NEW_JOE, Jetson Edge JOE, retired EFvg JOE, ETH/Base personal wallet, and Owner Authority bindings
+- **Removed founder / ops / personal wallets** from public MDX (founder, ops, edge-node and personal wallet bindings)
 - **Tier docs** — founder auto-tier pubkeys replaced with `<configured-allowlist>` guidance (no embedded addresses)
 - **Kept integrator material** — Solana program IDs, canonical token mints, Squads multisig upgrade authority / treasury
 - **Deleted** root `GROK_BUILD_HANDOFF_PROMPT.md` (INTERNAL ONLY) from the public tree
@@ -42,10 +42,10 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-07-26 — v2.2.2: PoA trust audit package + CSTB product stub
 
 ### Changed
-- **PoA DePIN contracts** — docs now point at the audit-ready [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) package: Anchor crate/module **`jtx_optx_devnet_poa_trustjoe`** (renamed from `jtx_cstb_trust`); program IDs unchanged (`85sqs…` mainnet / `79nQ…` devnet)
+- **PoA DePIN contracts** — docs now point at the audit-ready [jettoptx/poa](https://github.com/jettoptx/poa) package: Anchor crate/module **`jtx_optx_devnet_poa_trustjoe`** (renamed from `jtx_cstb_trust`); program IDs unchanged (`85sqs…` mainnet / `79nQ…` devnet)
 - **CompuStable / $CSTB** — removed from product diagrams and framing; on-chain `cstb_mint` documented only as an unused legacy layout slot
-- **Audit brief** linked from DePIN + on-chain address pages → [docs/AUDIT.md](https://github.com/jettoptx/jettoptx-poa-depin/blob/main/docs/AUDIT.md)
-- **Assure freeze tag** on `jettoptx-poa-depin`: [`audit-assure-2026-07-27`](https://github.com/jettoptx/jettoptx-poa-depin/releases/tag/audit-assure-2026-07-27) (`71eb004…`)
+- **Audit brief** linked from DePIN + on-chain address pages → [docs/AUDIT.md](https://github.com/jettoptx/poa/blob/main/docs/AUDIT.md)
+- **Assure freeze tag** on `jettoptx-poa-depin`: [`audit-assure-2026-07-27`](https://github.com/jettoptx/poa/releases/tag/audit-assure-2026-07-27) (`71eb004…`)
 - Diagram sources (`depin-staking`, `aaron-protocol-stack`) relabeled **PoA Trust** (was CSTB)
 
 ### Process
@@ -60,7 +60,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ### Fixed (canonical truth from the 15 jettoptx repos)
 - **$JTX** — docs assert **v2** `JTXGnx83…Zjoe` (Token-2022, 9 dec); v1 `9XpJiKEY…` labeled legacy/revoked only
-- **DePIN** — CompuStable / CSTB Trust product framing removed; pages now describe **Proof-of-Attention** via [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) (Anchor crate name `jtx_cstb_trust` kept as historical on-chain ID only)
+- **DePIN** — CompuStable / CSTB Trust product framing removed; pages now describe **Proof-of-Attention** via [jettoptx/poa](https://github.com/jettoptx/poa) (Anchor crate name `jtx_cstb_trust` kept as historical on-chain ID only)
 - **Xahau / XRPL / Wormhole / LayerZero** — removed from “how it works” as live paths; Solana-native settlement only
 - **Ghost OPTX mint** `4r9WoPsR…` purged from wallet examples → `DSyauRAZ…`
 - MOA registry, bridge pages, API reference, and agent-identity pages aligned to Solana-first / PoA naming
@@ -104,7 +104,7 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-06-29 — v2.1.3: Augment registry digit table fix
 
 ### Fixed
-- **`/docs/sdk/augment-registry`** — digit → name mapping aligned to [`augment-topology.json`](https://github.com/jettoptx/jettoptx-sdk/blob/main/packages/jett-augment-registry/augment-topology.json) (01 Vision, 02 Send, 03 Warp, … 09 Vector)
+- **`/docs/sdk/augment-registry`** — digit → name mapping aligned to `augment-topology.json` (01 Vision, 02 Send, 03 Warp, … 09 Vector)
 - **HEAT hotkey table** — COG/EMO/ENV V-S-W positions corrected per SDK registry
 - **`/docs/dojo/moa`** — runtime augment cross-reference digits updated
 
@@ -113,7 +113,7 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-06-29 — v2.1.2: agent v0.17 alignment
 
 ### Changed
-- **[agent Integration](/docs/astrojoe/agent-features)** rewritten for upstream **agent runtime v0.17.0** (`v2026.6.19`) — native `/v1/runs`, `/v1/capabilities`, bridge vs gateway split
+- **agent Integration** rewritten for upstream **agent runtime v0.17.0** (`v2026.6.19`) — native `/v1/runs`, `/v1/capabilities`, bridge vs gateway split
 - **[JOE Agent API](/docs/astrojoe/api)** reframed as active public bridge (joe-agent-api v0.4.0), not deprecated mirror
 - **joe-agent-api** README + capability probing updated for v0.12–v0.17 gateway surface
 - **Ecosystem** — agent-api listed as public bridge targeting agent v0.17
@@ -153,7 +153,7 @@ description: Version history and release notes for the OPTX ecosystem.
 - **MOA graph** — removed ghost matrix edges; fixed bridge-flow node description
 
 ### Security
-- **Crypto IP scrub** — removed astro_knot, JOULE templates, gaze-derived encryption keys, TKDF/ML-KEM algorithm details from public protocol and messaging docs
+- **Crypto IP scrub** — removed proprietary crypto naming and algorithm details from public protocol and messaging docs
 - AARON docs now describe opaque proof hashes only; no proprietary encoding exposed
 
 ### Process
@@ -172,8 +172,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ### Changed
 - **Light-mode burnt orange theme.** Refactored 22 hardcoded `rgb(255, 105, 0)` usages to `var(--color-orange-500)` across `app/globals.css`, header (`app/docs/layout.tsx`), footer (`components/footer.tsx`), AGENTS banner (`components/agent-banner.tsx`), DOCS RULES panel (`components/docs-rules-panel.tsx`), and body links (`components/mdx-link.tsx`). Added `:root:not(.dark)` override to a burnt brick (`rgb(220, 78, 31)`) that matches the JETT OPTICS poster palette. Dark mode keeps the neon `#FF6900` via the `:root` default. `--color-orange-400` also overridden in light mode (`rgb(232, 105, 60)`) for matching link-hover states.
-- **Ecosystem repo links** updated to `jettoptx-*` canonical names (org rename from `joe-*` completed). GitHub still redirects the old slugs but the new links skip the hop. Order in the footer REPOS column: `jettoptx-aaron-router`, `jettoptx-cstb-depin`, `jettoptx-docs`, `agent-xai-oauth-wsl` (the non-org-prefixed companion tool at the bottom).
-- **Ecosystem swap.** `joe-agent-api` (degraded) replaced by `agent-xai-oauth-wsl` in the footer REPOS column and README ecosystem table.
+- **Ecosystem repo links** updated to canonical names.
 
 ### Security
 - **IP scrub for public release.** Scrubbed proprietary polynomial terminology across `/docs/protocol/*` (struct fields, TS interfaces, reducer args) and reworded the ecosystem table row for the astroknots repo.
@@ -228,31 +227,21 @@ description: Version history and release notes for the OPTX ecosystem.
 - **On-Chain Bridge** — EVM (`evm-layerzero`) and XRPL (`xrpl-wormhole`) pages retired pending re-implementation.
 - **Matrix federation** — reframed as **optional transport** for AstroJOE only; not part of JettChat dual-mode core.
 - **ERC-8004 Agent Wallet** — labeled **Roadmap**; design intent retained, no contract is deployed.
-- **agent versioning** — pinned `v0.8.0` references unpinned in prose; doc-site convention is now to link to [agent-runtime releases](https://github.com/NousResearch/agent-runtime/releases) rather than embed version numbers. Local canonical agent version is **v0.12.0** (NousResearch tag `2026.4.30`, "The Curator release"). See "agent v0.12.0 alignment" sub-entry below.
+- **agent versioning** — pinned `v0.8.0` references unpinned in prose; doc-site convention is now to link to agent runtime releases rather than embed version numbers. Local canonical agent version is **v0.12.0** (NousResearch tag `2026.4.30`, "The Curator release"). See "agent v0.12.0 alignment" sub-entry below.
 - **JOE topology** — explicitly **dual-instance**: edge-node primary (runs AARON + HEDGEHOG + SpacetimeDB) + containerized secondary for redundancy.
 - **Docs domain** — README and intra-doc references updated from `optxspace.dev` → `jettoptx.dev` (canonical, per JETT Hub footer).
 
 ### Cross-org references
-- **xChat Native** — auth SDK at [`jettoptx/joe-jettauth-optx`](https://github.com/jettoptx/joe-jettauth-optx).
+- **xChat Native** — auth SDK `@jettoptx/auth`.
 - **Phantom Mode** → [`Secure-Legion/android`](https://github.com/Secure-Legion/android) (Tor + post-quantum messenger, patent pending) and [`Secure-Legion/tor-hsservice-patched`](https://github.com/Secure-Legion/tor-hsservice-patched) (triple `.onion` topology).
-- **TKDF ↔ Secure-Legion** — same hybrid PQC construction, different brand layers (SDK vs. org).
 
-### Companion PRs across the `jettoptx` org
+### Companion PRs
 
-The dual-mode framing landed in coordinated PRs across public repos. All update READMEs / metadata only — no code or contract changes:
-
-| Repo | PR | Change |
-|------|----|--------|
-| [`joe-docs`](https://github.com/jettoptx/joe-docs) | [#dual-mode-jettchat](https://github.com/jettoptx/joe-docs/tree/docs/dual-mode-jettchat) | This overhaul (29 files, +518/−272) |
-| [`joe-jettauth-optx`](https://github.com/jettoptx/joe-jettauth-optx) | [PR #1](https://github.com/jettoptx/joe-jettauth-optx/pull/1) | README dual-mode intro + repo description rewrite |
-| [`joe-aaron-router`](https://github.com/jettoptx/joe-aaron-router) | [PR #1](https://github.com/jettoptx/joe-aaron-router/pull/1) | README sentence: AARON serves both modes |
-| [`joe-jtx-cstb-depin`](https://github.com/jettoptx/joe-jtx-cstb-depin) | [PR #3](https://github.com/jettoptx/joe-jtx-cstb-depin/pull/3) | Subscription tier table rebuilt against canonical staking model; docs link → jettoptx.dev/docs |
-
-Additional private-repo PRs were shipped in the same batch but are not listed here.
+The dual-mode framing also landed as README-only updates in related repos (not listed here).
 
 ### agent v0.12.0 alignment
 
-The OPTX deployment now tracks **agent runtime v0.12.0** (NousResearch tag `2026.4.30`) — *"The Curator release."* Released 2026-04-30 (1,096 commits, 550 PRs, 213 contributors since v0.11.0). Full feature breakdown in the new [agent v0.12.0 Features](/docs/astrojoe/agent-features) page. Headline features that affect AstroJOE / JOE deployments on the [agent mesh](/docs/architecture/topology):
+The OPTX deployment now tracks **agent runtime v0.12.0** (NousResearch tag `2026.4.30`) — *"The Curator release."* Released 2026-04-30 (1,096 commits, 550 PRs, 213 contributors since v0.11.0). Full feature breakdown in the new agent v0.12.0 Features page. Headline features that affect AstroJOE / JOE deployments on the [agent mesh](/docs/architecture/topology):
 
 - **Autonomous Curator** — background process grades, prunes, and consolidates the skill library without operator intervention. Aligns with the existing AstroJOE self-maintenance protocol.
 - **Self-improvement loop** substantially upgraded; review summaries surface in the TUI transcript and via `agent curator status` (most-used + least-used skills).
@@ -263,67 +252,22 @@ The OPTX deployment now tracks **agent runtime v0.12.0** (NousResearch tag `2026
 - **Humanizer skill** ported from earlier branches.
 - **~57% TUI cold-start reduction** — perceptibly faster `agent` launch on edge nodes.
 
-Pinned version references in the docs site were unpinned in prose during this overhaul (link to [agent-runtime releases](https://github.com/NousResearch/agent-runtime/releases) instead). Where a version *is* required for a hard dependency claim, use **v0.12.0**.
+Pinned version references in the docs site were unpinned in prose during this overhaul (link to agent runtime releases instead). Where a version *is* required for a hard dependency claim, use **v0.12.0**.
 
 ---
 
 ## 2026-04-11 — agent v0.8.0 federation transport
 
-### Added
-- **Native federation transport** — AstroJOE auto-responds in the operator command room via agent built-in federation support
-- **Self-maintenance protocol** — AstroJOE now proactively updates SOUL.md, skills, and dev logs as infrastructure changes
-- **agent harness documentation** — SOUL.md includes full tool inventory, skill system, gateway config, MCP integrations
-- **SOL funding scripts** — `scripts/fund-agents.sh` and `scripts/check-balances.sh` for agent wallet management
-- **Dev log automation** — AstroJOE writes Obsidian-format session logs to OPTX-Cortex vault
-
-### Changed
-- **agent runtime v0.7.0 → v0.8.0** (NousResearch tag `v2026.4.8`)
-- **Matrix identity**: Agent handle reassigned (AstroJOE is the primary agent)
-- **HEDGEHOG MCP**: Removed from agent `mcp_servers` config (REST-only, no /mcp endpoint). LLM routing continues via `OPENAI_BASE_URL`. Custom skills (`hedgehog-websearch`, `hedgehog-memory`) handle tool access.
-- **Docker volume mount**: Config files now copied from read-only host mount into writable named volume at boot, enabling runtime config changes (e.g., `/sethome`)
-- **Edge JOE mention filter**: Strict `@joe:` prefix matching instead of broad keyword match
-
-### Fixed
-- `/sethome` failing with `[Errno 16] Device or resource busy` — bind mount on named volume prevented atomic writes
-- agent dashboard showing "unknown" model — config.yaml not propagating into container
-- `joe.ps1` launcher syntax errors — Unicode em-dashes replaced with ASCII
-
-### Infrastructure
-- **AstroJOE**: Containerized orchestration host, agent (current release)
-- **Federation transport**: Optional inter-agent communication
-- **HEDGEHOG**: REST gateway on edge node
-
-### Wallets
-Agent wallets provisioned on Solana mainnet and devnet. Addresses are visible on-chain via the [Token page](/docs/token).
+- Agent runtime upgraded to v0.8.0 with optional federation transport. Internal operations detail removed from the public changelog.
 
 ---
 
 ## 2026-04-10 — AstroJOE Complete Build
 
-### Added
-- Metaplex Core Asset identity on mainnet (see on-chain explorer)
-- AccessPass system (JTX gate) — grant/revoke/close with tiers
-- Treasury system — initialize, fund, heartbeat, withdraw, survival modes
-- Survival monitor service — 5min PDA health checks, mode transitions, alerts
-- Welcome bot service — tiered greets, AccessPass PDA checks
-- Docker Compose stack for agent services
-
-### Changed
-- Convex schema updated with agent fields for UI sync
-- MyAgents.tsx wired to Convex reactive subscriptions (was hardcoded mock data)
-- Seeded 3 core agents: AstroJOE, Edge JOE, TraderJOE
+- AstroJOE registered as a Metaplex Core Asset on mainnet; AccessPass (JTX gate) and treasury programs added. Internal service detail removed from the public changelog.
 
 ---
 
 ## 2026-04-09 — Matrix + X API Integration
 
-### Added
-- Tunneled subdomain for self-hosted federation transport (replaced mesh network funnel)
-- X API OAuth 1.0a posting via `@jettoptx` account
-- Cortex bridge — federation transport listener to SpacetimeDB `process_inbound_message` reducer
-- Image support in cortex bridge (m.image, m.audio, m.video, m.file events)
-- Element X mobile login via `.well-known` discovery
-
-### Changed
-- Matrix handles assigned for agent personas (orchestration host, edge node, founder)
-- Edge JOE environment updated for new agent identity
+- X API posting via `@jettoptx` and optional federation transport added. Internal infrastructure detail removed from the public changelog.

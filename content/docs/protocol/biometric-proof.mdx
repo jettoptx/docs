@@ -33,7 +33,7 @@ See [How It Works](/docs/protocol/how-it-works) for the step-by-step flow and [C
 
 ## On-Chain Attestation
 
-Verified proofs map to **AGT attestation PDAs** on Solana mainnet via the [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) program. The on-chain record stores:
+Verified proofs map to **AGT attestation PDAs** on Solana mainnet via the [jettoptx/poa](https://github.com/jettoptx/poa) program. The on-chain record stores:
 
 | Field | Description |
 |-------|-------------|
@@ -46,4 +46,4 @@ Privacy is enforced at every layer: the chain sees only the hash, never raw iris
 
 ## SpacetimeDB Integration
 
-AARON writes session state and proof records to SpacetimeDB at `stdb.jettoptics.ai`. Clients can subscribe to real-time attestation events for agent workflows. See [AARON Architecture](/docs/protocol/architecture) for the internal pipeline.
+AARON writes session state and proof records to SpacetimeDB. Clients can subscribe to real-time attestation events for agent workflows. See [Architecture appendix](/docs/reference/architecture).

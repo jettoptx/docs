@@ -37,12 +37,12 @@ OPTX maintains a **devnet** deployment for testing DePIN attestation flows, gaze
 1. **Gaze Capture** — On-device iris tracking classifies AGT tensors (COG/EMO/ENV)
 2. **Proof Generation** — AARON router produces an opaque proof hash
 3. **Verify** — `POST /verify` on the AARON router confirms the session
-4. **On-Chain Submit** — Verified proofs anchor to the DePIN program via [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) SDK
+4. **On-Chain Submit** — Verified proofs anchor to the DePIN program via [jettoptx/poa](https://github.com/jettoptx/poa) SDK
 
 ### Running Against Devnet
 
 ```bash
-git clone https://github.com/jettoptx/jettoptx-poa-depin.git
+git clone https://github.com/jettoptx/poa.git
 cd jettoptx-poa-depin
 npm install
 # Use devnet feature flag — see README for anchor test commands
@@ -57,4 +57,4 @@ https://devnet.helius-rpc.com/?api-key=<your-api-key>
 
 ### Reporting Issues
 
-- GitHub Issues: [jettoptx/jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin/issues)
+- GitHub Issues: [jettoptx/jettoptx-poa-depin](https://github.com/jettoptx/poa/issues)

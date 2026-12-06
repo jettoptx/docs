@@ -105,19 +105,16 @@ export function SiteFooter() {
           <div className="lg:col-span-3">
             <h4 className={titleClass}>Get started</h4>
             <a
-              href={HOUSE.GROUP_INVITE}
+              href={HOUSE.X}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-between rounded-md border border-fd-border px-5 py-4 text-sm font-semibold text-fd-foreground hover:border-orange-500/60"
             >
               <span className="font-[family-name:var(--font-orbitron)] tracking-[0.08em]">
-                JOIN X GROUP CHAT
+                FOLLOW @JETTOPTX ON X
               </span>
               <ArrowUpRight size={16} />
             </a>
-            <p className="mt-3 text-[11px] font-mono uppercase tracking-widest text-fd-muted-foreground/70">
-              SPACE COWBOYS · X CHAT
-            </p>
             <div className="mt-6 flex flex-col gap-2.5 border-t border-fd-border pt-5">
               {HOUSE_LEGAL.map((link) => (
                 <a
