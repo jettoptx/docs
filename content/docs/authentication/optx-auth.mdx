@@ -21,7 +21,7 @@ The standalone [jettoptx-jettauth](https://github.com/jettoptx/jettoptx-jettauth
 |---|---|---|
 | Login | Privy / X OAuth (integrators) | Jett Hub visual SSO + JTX gate |
 | Biometric | AGT Gaze Triad (COG/EMO/ENV) | AGT Gaze Triad + Ping-Pong wake |
-| Session | Ed25519 JWT (integrators) | PQC-wrapped session, hardware-bound |
+| Session | Ed25519 JWT (integrators) | Hybrid-wrapped session (in development), hardware-bound |
 | Wipe trigger | Standard logout | Duress PIN → cryptographic wipe |
 | SDK | [`@jettoptx/auth`](/docs/sdk/auth) | [Secure-Legion/android](https://github.com/Secure-Legion/android) |
 
@@ -29,7 +29,7 @@ Both modes verify gaze through the same [AGT pipeline](/docs/authentication/gaze
 
 ## Access Flow (JETT Hub)
 
-After sign-in, product access is enforced by the app (auth + entitlement). **JTX hold-threshold tiers are deprecated** and are not presented as the live gate here. Wallet-less checkout paths live on product surfaces. See [$JTX Token](/docs/token) for the mint, not for tier thresholds.
+After sign-in, product access is enforced by the app (auth + entitlement). **JTX hold-threshold tiers have a status pending an owner decision** (the Jett Vault program still enforces stake tiers) and are not presented as the live gate here. Wallet-less checkout paths live on product surfaces. See [$JTX Token](/docs/token) for the mint, not for tier thresholds.
 
 ## xChat Native (Integrators)
 
@@ -43,6 +43,6 @@ See [SDK / Auth](/docs/sdk/auth) for install and quickstart.
 
 ## Phantom Mode specifics
 
-Phantom Mode adds a Tor-only path with post-quantum hybrid encryption and hardware-backed keys. The Jett Hub visual SSO replaces OAuth — no third-party identity provider is contacted.
+Phantom Mode adds a Tor-only path with hybrid encryption (in development; no post-quantum claim) and hardware-backed keys. The Jett Hub visual SSO replaces OAuth — no third-party identity provider is contacted.
 
 Implementation: [Secure-Legion/android](https://github.com/Secure-Legion/android) (patent pending).
