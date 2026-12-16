@@ -1,0 +1,6 @@
+# Reviewed false positives (2), from a full-history gitleaks 8.30.1 scan on 2026-12-16. Fingerprint = commit:file:rule:line.
+# Both are the same public Solana mint address in a tokenMint field of an old LayerZero sample (Solana mainnet eid 40168, Base mainnet eid 40245).
+# generic-api-key matched because the field name contains "token". A 44-character base58 value here is a public address, not a private key or API key.
+# The two source files are no longer in the tree. No real secret values. Do not add new entries without a review.
+47e6f9673cc3ab24d4c999f74a3300236da6ec70:content/docs/on-chain-bridge/evm-layerzero.mdx:generic-api-key:65
+420260b4f633f7ca7fc901b1734ea4e94f02dafa:content/docs/infrastructure/bridge.mdx:generic-api-key:39
