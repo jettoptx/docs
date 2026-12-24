@@ -33,8 +33,10 @@ Source: [jettoptx-poa-depin](https://github.com/jettoptx/jettoptx-poa-depin) · 
 
 | Field | Value |
 |-------|--------|
-| **Authority (both programs)** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` |
-| **Control** | Squads **2-of-3** multisig vault |
+| **PoA Trust upgrade authority** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` |
+| **Control** | Squads **2-of-6** multisig vault (read on-chain 2026-12-13) |
+
+This table covers PoA Trust only. Jett Vault's upgrade authority is tracked in the [poa repository README](https://github.com/jettoptx/poa#upgrade-authority-audit-critical) and is not necessarily the Squads vault.
 | **PoA transfer** | [tx `4PDYvJX…oks1`](https://explorer.solana.com/tx/4PDYvJX1q1sFzc9SggFj6AR9UXsPyUkBxDwmZoJWi93udcWDE3viD9HGqUECQ97KSS9x58T636tuKTGVBrQWoks1) (2026-07-26) |
 
 ```bash
@@ -45,14 +47,14 @@ solana program show 85sqs4upQiPrvk1NMuyfHVQoW1EGdgk8m2cQb7uMxXTF --url mainnet-b
 ## Token Standards
 
 - **$JTX v2** and **$OPTX Utility** use **Token-2022 (SPL)** on mainnet/devnet respectively
-- **$JTX v2** is the canonical governance token — see [$JTX Token](/docs/token). Hold-threshold access tiers are deprecated.
+- **$JTX v2** is the canonical governance token — see [$JTX Token](/docs/token). The 12 / 444 / 1,111 $JTX stake tiers are still enforced in the Jett Vault program; their status is pending an owner decision (not retired).
 - OPTX Utility is **Solana-native**. See [On-Chain Bridge](/docs/on-chain-bridge) for program SDK usage.
 
 ## Public treasury
 
 | Entity | Address | Purpose |
 |--------|---------|---------|
-| **Treasury (Squads)** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Multisig treasury + **program upgrade authority** |
+| **Treasury (Squads)** | `9WssADzftzptNnMHLzPZYAFApUfE7qLYChicH1Wh6YD7` | Multisig treasury; holds the $JTX v2 mint authority (active, not revoked) and the PoA Trust upgrade authority |
 
 Ops, founder, and edge-node wallets are **not published** in public docs. Integrators should use program IDs and token mints above; internal key material lives in the private operator runbook.
 
