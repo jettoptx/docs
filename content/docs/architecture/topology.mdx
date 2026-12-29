@@ -14,8 +14,8 @@ import { D2Diagram } from "@/components/d2-diagram";
 |-------|------------|
 | <span style={{color: "#60a5fa"}}>**Devices**</span> | Desktop / Workstation, Mobile, Seekers |
 | <span style={{color: "#eab308"}}>**Tailscale**</span> | WireGuard encrypted mesh tunnels |
-| <span style={{color: "#f43f5e"}}>**Edge Node**</span> | K3s, HEDGEHOG, AARON, optional federation transport |
-| <span style={{color: "#60a5fa"}}>**Orchestration**</span> | AstroJOE (agent runtime in Docker — dual-instance: edge-node primary + containerized secondary), Workspace UI, AgenC Coordinator |
+| <span style={{color: "#f43f5e"}}>**Edge Node**</span> | K3s, HEDGEHOG, AARON, jettchat v2 chat |
+| <span style={{color: "#60a5fa"}}>**Orchestration**</span> | JOE (agent runtime in Docker — dual-instance: edge-node primary + containerized secondary), Workspace UI, AgenC Coordinator |
 | <span style={{color: "#eab308"}}>**Cloud**</span> | Vercel, Convex, Solana, xAI Grok. SpacetimeDB runs on Railway at https://stdb.jettoptics.si |
 
 ## Edge Node — Validator Services
@@ -27,13 +27,13 @@ SpacetimeDB runs on Railway at https://stdb.jettoptics.si.
 | **SpacetimeDB** | Runs on Railway at https://stdb.jettoptics.si |
 | **HEDGEHOG** | AI gateway — OpenAI-compatible REST API for agents, MCP stdio for IDEs |
 | **AARON Router** | Gaze verification + tensor classification |
-| **Federation transport** | Optional Matrix-compatible inter-agent communication |
+| **Chat backend** | jettchat v2 on Railway + Cloudflare |
 
 ## Orchestration Host — Agent Services
 
 | Service | Role |
 |---------|------|
-| **AstroJOE** | Primary agent brain — [agent runtime](https://github.com/NousResearch/agent-runtime) in Docker, Grok via HEDGEHOG. Dual-instance: edge-node primary + containerized secondary. |
+| **JOE** | Primary agent brain — [agent runtime](https://github.com/NousResearch/agent-runtime) in Docker, Grok via HEDGEHOG. Dual-instance: edge-node primary + containerized secondary. |
 | **agent Workspace** | Agent workspace UI |
 | **AgenC Coordinator** | SubJOE agent swarm orchestration |
 
@@ -43,7 +43,7 @@ AgenC coordinates multi-agent task execution:
 
 ```
 AgenC Coordinator
-  ├── AstroJOE (primary brain, agent runtime)
+  ├── JOE (primary brain, agent runtime)
   ├── Edge JOE (lightweight relay, edge node)
   └── TraderJOE (market swarm, paper trading)
        ↓
@@ -62,6 +62,7 @@ Each sub-agent operates independently with its own wallet and can claim tasks fr
 | **Convex** | User sync, subscriptions |
 | **Solana** | On-chain operations via Helius RPC |
 | **xAI** | Grok inference for HEDGEHOG |
+| **Railway + Cloudflare** | jettchat v2 chat backend |
 
 ## Network
 

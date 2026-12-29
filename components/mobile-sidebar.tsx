@@ -51,7 +51,7 @@ const NAV_SECTIONS: NavSection[] = [
   { label: "JettChat", href: "/docs/jettchat", icon: MessageCircle },
   { label: "Token", href: "/docs/token", icon: Coins },
   { label: "DOJO Platform", href: "/docs/dojo", icon: Atom },
-  { label: "JOE Engine", href: "/docs/astrojoe", icon: BrainCircuit },
+  { label: "JOE Engine", href: "/docs/joe", icon: BrainCircuit },
   { label: "Architecture", href: "/docs/architecture", icon: Workflow },
   { label: "Infrastructure", href: "/docs/infrastructure/edge", icon: Server },
   { label: "Reference", href: "/docs/reference/api", icon: Code },

@@ -907,7 +907,7 @@ aside#nd-sidebar a[href^="/docs"][style*="calc("]::before {
 /* EMO = connections, network, identity, users, bridges */
 aside#nd-sidebar#nd-sidebar a[href="/docs/authentication/gaze"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/authentication/wallet"]::before,
-aside#nd-sidebar#nd-sidebar a[href="/docs/astrojoe"]::before,
+aside#nd-sidebar#nd-sidebar a[href="/docs/joe"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/architecture/gaze-policy"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/architecture/agent-identity"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/architecture/bridge-flow"]::before,
@@ -924,7 +924,7 @@ aside#nd-sidebar#nd-sidebar a[href="/docs/protocol/biometric-proof"]::before {
 /* ═══ ENV (blue) — double-ID specificity boost ═══ */
 /* ENV = physical infrastructure, hardware, edge nodes, DePIN, topology */
 aside#nd-sidebar#nd-sidebar a[href="/docs/getting-started/on-chain-addresses"]::before,
-aside#nd-sidebar#nd-sidebar a[href="/docs/astrojoe/hedgehog"]::before,
+aside#nd-sidebar#nd-sidebar a[href="/docs/joe/hedgehog"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/architecture/topology"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/infrastructure/edge"]::before,
 aside#nd-sidebar#nd-sidebar a[href="/docs/infrastructure/depin"]::before,

@@ -21,7 +21,7 @@ const SECTION_COLORS: Record<string, string> = {
   jettchat: AGT_COLORS.EMO,
   token: AGT_COLORS.ENV,
   dojo: AGT_COLORS.ENV,
-  astrojoe: AGT_COLORS.EMO,
+  joe: AGT_COLORS.EMO,
   architecture: AGT_COLORS.COG,
   infrastructure: AGT_COLORS.ENV,
   reference: AGT_COLORS.COG,

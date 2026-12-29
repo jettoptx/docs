@@ -10,6 +10,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ### Security
 - Local gitleaks install notes and this changelog now refer to **the origin host** instead of a named edge device. No hosts, keys, or wallet addresses were added.
+- Agent docs now use **JOE** and live under `/docs/joe`. Chat docs describe the backend as **jettchat v2** on Railway + Cloudflare.
 
 ---
 
@@ -120,8 +121,8 @@ description: Version history and release notes for the OPTX ecosystem.
 ## 2026-06-29 — v2.1.2: agent v0.17 alignment
 
 ### Changed
-- **[agent Integration](/docs/astrojoe/agent-features)** rewritten for upstream **agent runtime v0.17.0** (`v2026.6.19`) — native `/v1/runs`, `/v1/capabilities`, bridge vs gateway split
-- **[JOE Agent API](/docs/astrojoe/api)** reframed as active public bridge (joe-agent-api v0.4.0), not deprecated mirror
+- **[agent Integration](/docs/joe/agent-features)** rewritten for upstream **agent runtime v0.17.0** (`v2026.6.19`) — native `/v1/runs`, `/v1/capabilities`, bridge vs gateway split
+- **[JOE Agent API](/docs/joe/api)** reframed as active public bridge (joe-agent-api v0.4.0), not deprecated mirror
 - **joe-agent-api** README + capability probing updated for v0.12–v0.17 gateway surface
 - **Ecosystem** — agent-api listed as public bridge targeting agent v0.17
 - **Skills** — unpinned stale v0.8.0 skill count; link to upstream Skills Hub
@@ -157,7 +158,7 @@ description: Version history and release notes for the OPTX ecosystem.
 - **JETT Auth / xChat Native** — Privy-primary for DOJO; `@jettoptx/auth` for integrators
 - **agent API** — deprecation notice; points to upstream agent runtime
 - **Bridge Flow** — Solana-native attestation only (XRPL/LayerZero prose removed)
-- **MOA graph** — removed ghost matrix edges; fixed bridge-flow node description
+- **MOA graph** — removed ghost graph edges; fixed bridge-flow node description
 
 ### Security
 - **Crypto IP scrub** — removed astro_knot, JOULE templates, gaze-derived encryption keys, TKDF/ML-KEM algorithm details from public protocol and messaging docs
@@ -170,7 +171,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ---
 
-## 2026-05-17 — v2.0.2: Light-mode burnt orange + sidebar icons + IP scrub + Matrix security scrub + gaze video
+## 2026-05-17 — v2.0.2: Light-mode burnt orange + sidebar icons + IP scrub + chat security scrub + gaze video
 
 ### Added
 - **Sidebar icons** rendered for JettChat (`MessageCircle`) and Token (`Coins`) categories. Both were declared in `meta.json` all along but never imported into `lib/source.ts`, so the resolver silently returned `undefined`. Now both icons appear next to the section headers.
@@ -184,7 +185,7 @@ description: Version history and release notes for the OPTX ecosystem.
 
 ### Security
 - **IP scrub for public release.** Scrubbed proprietary polynomial terminology across `/docs/protocol/*` (struct fields, TS interfaces, reducer args) and reworded the ecosystem table row for the astroknots repo.
-- **Matrix operational disclosure scrub.** Deleted `/docs/astrojoe/matrix` and removed every inbound reference across 4 content files and 5 components. Wiped operational Matrix disclosures from `topology.mdx` and historical changelog entries. Generic "federation transport" terminology retained.
+- **Chat operational disclosure scrub.** Deleted the retired chat-ops page and removed every inbound reference across 4 content files and 5 components. Wiped operational chat disclosures from `topology.mdx` and historical changelog entries.
 
 ### Process
 - **Changelog currency rule** added to both rule surfaces:
@@ -209,8 +210,8 @@ description: Version history and release notes for the OPTX ecosystem.
 ### Fixed
 - **MOA auto-pan on link**: clicking a sidebar `/docs` link no longer pans the MOA camera to the target node. Selection still updates so the matching node card appears, but the camera stays where the user left it. Particularly important on mobile, where the auto-pan was disorienting.
 - **MOA selected-node glow**: the canvas-side radial gradient on the selected node now uses OPTX orange (`rgba(255,105,0,…)`) instead of yellow (`rgba(234,179,8,…)`). The CSS-side card highlight in the index panel was updated in the same pass.
-- **Sidebar group title**: `content/docs/astrojoe/meta.json` had a U+FFFD replacement character between "JOE" and "Jett Optics Engine". Restored the proper em-dash so the sidebar no longer shows a diamond-question-mark glyph.
-- **Vercel prerender failure on `/docs/astrojoe`**: the `D2Diagram` import was sitting on the line directly after the intro paragraph with no blank line, so MDX parsed it as prose instead of a top-of-file ESM import. Hoisted the import below the frontmatter so SSG succeeds.
+- **Sidebar group title**: `content/docs/joe/meta.json` had a U+FFFD replacement character between "JOE" and "Jett Optics Engine". Restored the proper em-dash so the sidebar no longer shows a diamond-question-mark glyph.
+- **Vercel prerender failure on `/docs/joe`**: the `D2Diagram` import was sitting on the line directly after the intro paragraph with no blank line, so MDX parsed it as prose instead of a top-of-file ESM import. Hoisted the import below the frontmatter so SSG succeeds.
 
 ### Removed
 - **Inter** font load — never shipped to production. Headers transitioned to a system-font stack, then to Space Grotesk; the Inter import was removed when it became unused.
@@ -233,7 +234,7 @@ description: Version history and release notes for the OPTX ecosystem.
 - **DOJO/MOJO pricing** — fixed: DOJO is `$28.88 / mo` (not 6 months); top tier is **SPACE COWBOY $88.88 / mo** (renamed from "UNLIMITED"). Each tier shows JTX-stake and USD-subscription duality.
 - **On-Chain Addresses** — Solana-only; XRPL JOE wallet row removed; LayerZero/EVM line replaced with bridge cross-link.
 - **On-Chain Bridge** — EVM (`evm-layerzero`) and XRPL (`xrpl-wormhole`) pages retired pending re-implementation.
-- **Matrix federation** — reframed as **optional transport** for AstroJOE only; not part of JettChat dual-mode core.
+- **Chat transport** — documented as a JOE-side path at the time; later superseded by jettchat v2.
 - **ERC-8004 Agent Wallet** — labeled **Roadmap**; design intent retained, no contract is deployed.
 - **agent versioning** — pinned `v0.8.0` references unpinned in prose; doc-site convention is now to link to [agent-runtime releases](https://github.com/NousResearch/agent-runtime/releases) rather than embed version numbers. Local canonical agent version is **v0.12.0** (NousResearch tag `2026.4.30`, "The Curator release"). See "agent v0.12.0 alignment" sub-entry below.
 - **JOE topology** — explicitly **dual-instance**: edge-node primary (runs AARON + HEDGEHOG + SpacetimeDB) + containerized secondary for redundancy.
@@ -259,14 +260,14 @@ Additional private-repo PRs were shipped in the same batch but are not listed he
 
 ### agent v0.12.0 alignment
 
-The OPTX deployment now tracks **agent runtime v0.12.0** (NousResearch tag `2026.4.30`) — *"The Curator release."* Released 2026-04-30 (1,096 commits, 550 PRs, 213 contributors since v0.11.0). Full feature breakdown in the new [agent v0.12.0 Features](/docs/astrojoe/agent-features) page. Headline features that affect AstroJOE / JOE deployments on the [agent mesh](/docs/architecture/topology):
+The OPTX deployment now tracks **agent runtime v0.12.0** (NousResearch tag `2026.4.30`) — *"The Curator release."* Released 2026-04-30 (1,096 commits, 550 PRs, 213 contributors since v0.11.0). Full feature breakdown in the new [agent v0.12.0 Features](/docs/joe/agent-features) page. Headline features that affect JOE deployments on the [agent mesh](/docs/architecture/topology):
 
-- **Autonomous Curator** — background process grades, prunes, and consolidates the skill library without operator intervention. Aligns with the existing AstroJOE self-maintenance protocol.
+- **Autonomous Curator** — background process grades, prunes, and consolidates the skill library without operator intervention. Aligns with the existing JOE self-maintenance protocol.
 - **Self-improvement loop** substantially upgraded; review summaries surface in the TUI transcript and via `agent curator status` (most-used + least-used skills).
 - **Four new inference providers** added — broader fallback options on top of HEDGEHOG's Grok routing.
-- **Microsoft Teams + Yuanbao** added as the 18th and 19th messaging platforms (joining the existing Matrix/X/etc. set).
+- **Microsoft Teams + Yuanbao** added as the 18th and 19th messaging platforms (joining the existing X and related set).
 - **Spotify + Google Meet** native integrations.
-- **ComfyUI + TouchDesigner-MCP** bundled by default — these MCP servers are now first-class for AstroJOE on the agent mesh without manual installation.
+- **ComfyUI + TouchDesigner-MCP** bundled by default — these MCP servers are now first-class for JOE on the agent mesh without manual installation.
 - **Humanizer skill** ported from earlier branches.
 - **~57% TUI cold-start reduction** — perceptibly faster `agent` launch on edge nodes.
 
@@ -274,18 +275,18 @@ Pinned version references in the docs site were unpinned in prose during this ov
 
 ---
 
-## 2026-04-11 — agent v0.8.0 federation transport
+## 2026-04-11 — agent v0.8.0 chat transport
 
 ### Added
-- **Native federation transport** — AstroJOE auto-responds in the operator command room via agent built-in federation support
-- **Self-maintenance protocol** — AstroJOE now proactively updates SOUL.md, skills, and dev logs as infrastructure changes
+- **Native chat transport** — JOE auto-responds in the operator command room via agent built-in messaging support
+- **Self-maintenance protocol** — JOE now proactively updates SOUL.md, skills, and dev logs as infrastructure changes
 - **agent harness documentation** — SOUL.md includes full tool inventory, skill system, gateway config, MCP integrations
 - **SOL funding scripts** — `scripts/fund-agents.sh` and `scripts/check-balances.sh` for agent wallet management
-- **Dev log automation** — AstroJOE writes Obsidian-format session logs to OPTX-Cortex vault
+- **Dev log automation** — JOE writes Obsidian-format session logs to OPTX-Cortex vault
 
 ### Changed
 - **agent runtime v0.7.0 → v0.8.0** (NousResearch tag `v2026.4.8`)
-- **Matrix identity**: Agent handle reassigned (AstroJOE is the primary agent)
+- **Chat identity**: Agent handle reassigned (JOE is the primary agent)
 - **HEDGEHOG MCP**: Removed from agent `mcp_servers` config (REST-only, no /mcp endpoint). LLM routing continues via `OPENAI_BASE_URL`. Custom skills (`hedgehog-websearch`, `hedgehog-memory`) handle tool access.
 - **Docker volume mount**: Config files now copied from read-only host mount into writable named volume at boot, enabling runtime config changes (e.g., `/sethome`)
 - **Edge JOE mention filter**: Strict `@joe:` prefix matching instead of broad keyword match
@@ -296,8 +297,8 @@ Pinned version references in the docs site were unpinned in prose during this ov
 - `joe.ps1` launcher syntax errors — Unicode em-dashes replaced with ASCII
 
 ### Infrastructure
-- **AstroJOE**: Containerized orchestration host, agent (current release)
-- **Federation transport**: Optional inter-agent communication
+- **JOE**: Containerized orchestration host, agent (current release)
+- **Chat backend**: later standardized as jettchat v2 on Railway + Cloudflare
 - **HEDGEHOG**: REST gateway on edge node
 
 ### Wallets
@@ -305,7 +306,7 @@ Agent wallets provisioned on Solana mainnet and devnet. Addresses are visible on
 
 ---
 
-## 2026-04-10 — AstroJOE Complete Build
+## 2026-04-10 — JOE Complete Build
 
 ### Added
 - Metaplex Core Asset identity on mainnet (see on-chain explorer)
@@ -318,19 +319,19 @@ Agent wallets provisioned on Solana mainnet and devnet. Addresses are visible on
 ### Changed
 - Convex schema updated with agent fields for UI sync
 - MyAgents.tsx wired to Convex reactive subscriptions (was hardcoded mock data)
-- Seeded 3 core agents: AstroJOE, Edge JOE, TraderJOE
+- Seeded 3 core agents: JOE, Edge JOE, TraderJOE
 
 ---
 
-## 2026-04-09 — Matrix + X API Integration
+## 2026-04-09 — Chat + X API Integration
 
 ### Added
-- Tunneled subdomain for self-hosted federation transport (replaced mesh network funnel)
+- Tunneled subdomain for self-hosted chat transport (replaced mesh network funnel)
 - X API OAuth 1.0a posting via `@jettoptx` account
-- Cortex bridge — federation transport listener to SpacetimeDB `process_inbound_message` reducer
+- Cortex bridge — chat transport listener to SpacetimeDB `process_inbound_message` reducer
 - Image support in cortex bridge (m.image, m.audio, m.video, m.file events)
 - Element X mobile login via `.well-known` discovery
 
 ### Changed
-- Matrix handles assigned for agent personas (orchestration host, edge node, founder)
+- Chat handles assigned for agent personas (orchestration host, edge node, founder)
 - Edge JOE environment updated for new agent identity
