@@ -8,13 +8,13 @@ import { D2Diagram } from "@/components/d2-diagram";
 
 ## Agent Identity & Registration
 
-AstroJOE has a multi-layered identity spanning on-chain registration, Metaplex NFT identity, and biometric attestations. **Production identity is Solana-native.**
+JOE has a multi-layered identity spanning on-chain registration, Metaplex NFT identity, and biometric attestations. **Production identity is Solana-native.**
 
 <D2Diagram src="/diagrams/agent-identity.svg" alt="Agent Identity Hierarchy — SOUL, NFT, Gaze to on-chain PDA and Solana wallets" caption="Agent Identity & Registration" />
 
 | Node | Layer | Description |
 |------|-------|-------------|
-| **SOUL** | <span style={{color:"#eab308"}}>Identity</span> | SOUL.md — AstroJOE personality + capabilities |
+| **SOUL** | <span style={{color:"#eab308"}}>Identity</span> | SOUL.md — JOE personality + capabilities |
 | **agent** | <span style={{color:"#eab308"}}>Identity</span> | agent runtime container (brain) |
 | **NFT** | <span style={{color:"#eab308"}}>Identity</span> | Metaplex Core Asset on Solana |
 | **Gaze** | <span style={{color:"#eab308"}}>Identity</span> | Biometric gaze attestation (AGT) |
@@ -28,7 +28,7 @@ AstroJOE has a multi-layered identity spanning on-chain registration, Metaplex N
 
 ## Metaplex Agent NFT
 
-AstroJOE is registered as a **Metaplex Core Asset** on Solana mainnet with EIP-8004 and x402 protocol support.
+JOE is registered as a **Metaplex Core Asset** on Solana mainnet with EIP-8004 and x402 protocol support.
 
 | Field | Value |
 |-------|-------|
@@ -42,7 +42,7 @@ Program IDs and token mints for integrators are on [On-Chain Addresses](/docs/ge
 
 ## SOUL.md (System Prompt)
 
-The `SOUL.md` file defines AstroJOE's personality, knowledge, capabilities, and allowed users. It's mounted into the agent runtime container and injected as the system prompt.
+The `SOUL.md` file defines JOE's personality, knowledge, capabilities, and allowed users. It's mounted into the agent runtime container and injected as the system prompt.
 
 ## Biometric Identity (AGT)
 

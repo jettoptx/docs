@@ -1,0 +1,52 @@
+---
+icon: Bot
+title: "JOE — Jett Optics Engine"
+description: "Agent j(OS)H — the primary intelligent agent in the OPTX Agentic OS. Orchestrates DePIN, spatial encryption, and multi-agent swarms."
+---
+
+import { D2Diagram } from "@/components/d2-diagram";
+
+**JOE** (Jett Optics Engine) is the jOSH Operating Environment — the primary intelligent agent in the OPTX ecosystem. It runs with Grok via the HEDGEHOG gateway, backed by SpacetimeDB for persistent memory and real-time state. SpacetimeDB runs on Railway at https://stdb.jettoptics.si. JOE is **dual-instance**: a primary edge node (AARON + HEDGEHOG) and a secondary containerized instance for redundancy. The [JOE Agent API](/docs/joe/api) bridges JettChat SSE, task orchestration, and metered billing.
+
+
+## Architecture
+
+<D2Diagram src="/diagrams/joe-agent-api.svg" alt="JOE Architecture — User to JettChat to Agent API to HEDGEHOG to Grok" caption="JOE Architecture Stack" />
+
+## What JOE Does
+
+| Capability | Service | Description |
+|-----------|---------|-------------|
+| **SSE Streaming Chat** | [JOE Agent API](/docs/joe/api) | JettChat SSE envelope → session chat stream |
+| **Async agent runs** | Agent gateway | `/v1/runs` + lifecycle SSE |
+| **Task Orchestration** | [JOE Agent API](/docs/joe/api) | Create, claim, execute, complete tasks with DAG workflows |
+| **Metered Billing** | [JOE Agent API](/docs/joe/api) | Metered HEDGEHOG API calls, escrow, on-chain wallet |
+| **Memory** | SpacetimeDB | Persistent memory with categories, importance scoring, and full-text search |
+| **Gaze Verification** | AARON Router | Manage gaze sessions, analyze AGT tensors (COG/EMO/ENV) |
+| **Web Search** | HEDGEHOG | Search web and X/Twitter via Grok multi-agent |
+| **Messaging** | jettchat v2 | Chat backend on Railway + Cloudflare |
+| **Swarm Coordination** | [JOE Agent API](/docs/joe/api) | Decompose goals into parallel/sequential/DAG subtasks |
+
+> JOE uses a Skills Hub and custom `SKILL.md` files. Skill count grows with releases — see [Skills](/docs/joe/skills).
+
+## Identity
+
+| Field | Value |
+|-------|-------|
+| **Name** | JOE |
+| **Chat** | jettchat v2 (Railway + Cloudflare) |
+| **Protocol** | EIP-8004 Registration v1, x402 Supported |
+
+Owner authority, personal / ops wallets, and contact email are not published on the global docs chrome. Public agent API surface: [JOE Agent API](/docs/joe/api).
+
+## Personality
+
+JOE is direct, efficient, and slightly witty. It takes initiative — it doesn't just answer questions, it executes. It's an agent, not an assistant. It has tools and uses them proactively.
+
+## Explore
+
+- **[Skills System](/docs/joe/skills)** — SKILL.md format and available skills
+- **[Memory](/docs/joe/memory)** — SpacetimeDB-backed persistent memory
+- **[Orchestration](/docs/joe/orchestration)** — Task lifecycle and swarm coordination
+- **[MCP (hedgehog)](/docs/joe/hedgehog)** — MCP / multi-API AI gateway
+- **[JOE Agent API](/docs/joe/api)** — bridge endpoints

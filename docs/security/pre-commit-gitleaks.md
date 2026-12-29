@@ -16,7 +16,7 @@ Pin the same version CI uses. Download the archive for that machine, check the S
 | Corsair (Git for Windows, x86_64) | `gitleaks_8.30.1_windows_x64.zip` | `d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e` |
 | MacBook (Apple silicon) | `gitleaks_8.30.1_darwin_arm64.tar.gz` | `b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5` |
 | MacBook (Intel) | `gitleaks_8.30.1_darwin_x64.tar.gz` | `dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709` |
-| Jetson (Ubuntu, arm64) | `gitleaks_8.30.1_linux_arm64.tar.gz` | `e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080` |
+| Origin host (Ubuntu, arm64) | `gitleaks_8.30.1_linux_arm64.tar.gz` | `e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080` |
 
 Checksums are from the v8.30.1 release file `gitleaks_8.30.1_checksums.txt`.
 
@@ -58,9 +58,9 @@ sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
 gitleaks version
 ```
 
-### Jetson (Ubuntu, arm64)
+### Origin host (Ubuntu, arm64)
 
-Use the arm64 archive. The x86_64 binary will not run on the Jetson.
+Use the arm64 archive. The x86_64 binary will not run on the origin host.
 
 ```sh
 cd /tmp
@@ -97,7 +97,7 @@ If you already use the [pre-commit](https://pre-commit.com) framework, you can s
 Install the framework:
 
 - MacBook: `brew install pre-commit`
-- Corsair (WSL) and Jetson: `pipx install pre-commit` (or `pip install --user pre-commit`)
+- Corsair (WSL) and the origin host: `pipx install pre-commit` (or `pip install --user pre-commit`)
 
 Add this to `.pre-commit-config.yaml` in the repo where you want the hook (this repo does not ship that file):
 
